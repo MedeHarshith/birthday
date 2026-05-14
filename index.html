@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="intro-screen" class="screen" style="display: flex; justify-content: center; align-items: center; background-color: black; flex-direction: column;">
+    <button id="start-btn" onclick="playIntro()" style="padding: 15px 30px; font-size: 1.5rem; cursor: pointer; background: #e50914; color: white; border: none; border-radius: 5px; font-weight: bold;">Click to Start 🍿</button>
+    <video id="intro-video" style="display: none; width: 100vw; height: 100vh; object-fit: cover;">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div id="profile-screen" class="screen" style="display: none;">
+    <h1>Who's watching?</h1>
+    <div class="profiles">
+      <div class="profile" onclick="startMovie()">
+        <div class="avatar" style="background-image: url('2022.jpg');"></div>
+        <span>2022</span>
+      </div>
+      <div class="profile" onclick="startMovie()">
+        <div class="avatar" style="background-image: url('2023.jpg');"></div>
+        <span>2023</span>
+      </div>
+      <div class="profile" onclick="startMovie()">
+        <div class="avatar" style="background-image: url('2024.jpg');"></div>
+        <span>2024</span>
+      </div>
+      <div class="profile" onclick="startMovie()">
+        <div class="avatar" style="background-image: url('2025.jpg');"></div>
+        <span>2025</span>
+      </div>
+    </div>
+    <button class="manage-btn">Manage Profiles</button>
+  </div>
+
+  <div id="movie-screen" class="screen" style="display: none;">
+    <div class="nav">
+      <strong style="color: #E50914; font-size: 1.5rem;">N</strong>
+      <span style="float: right;">Home &nbsp;&nbsp; TV Shows &nbsp;&nbsp; Movies</span>
+    </div>
+    
+    <div class="hero">
+      <img src="background.jpg" class="hero-bg" alt="Background">
+      <div class="hero-content">
+        <h1 class="movie-title">Life of Kanna</h1>
+        <p class="match-text">99% Match &nbsp;&nbsp; <span>2026</span> &nbsp;&nbsp; 1 Season</p>
+        <div class="buttons">
+          <button class="play-btn" onclick="playMontage()">▶ Play</button>
+          <button class="info-btn">ⓘ More Info</button>
+        </div>
+        <p class="description">
+          Happy Birthday! A look back at all the chaos, laughs, and unforgettable moments. Here's to surviving another year and making more memories.
+        </p>
+        
+        <div class="credits">
+          <p><span>Starring:</span> Kanna, Kannaya</p>
+          <p><span>Directed by:</span> The Best Duo</p>
+          <p><span>Location:</span> Our favorite Hyderabad night out spots</p>
+          <p><span>Soundtrack:</span> Our endless voice notes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="montage-screen" class="screen" style="display: none; background-color: black; position: relative;">
+    <button onclick="closeMontage()" style="position: absolute; top: 20px; right: 30px; z-index: 100; font-size: 2rem; background: transparent; color: white; border: none; cursor: pointer;">✖</button>
+    <video id="montage-video" style="width: 100vw; height: 100vh; object-fit: contain;" controls>
+      <source src="birthday-video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div id="rolling-credits-screen" class="screen" style="display: none;">
+    <div class="scrolling-text">
+      <h2>Directed by</h2>
+      <p>God</p>
+      
+      <h2>Cast</h2>
+      <p>Best Friend: Kannaya</p>
+      <p>Birthday Girl: Kanna</p>
+      
+      <h2>Written by</h2>
+      <p>Fate & Destiny</p>
+      
+      <h2>Produced by</h2>
+      <p>Patience & Support</p>
+      
+      <h2>Director of Photography</h2>
+      <p>Our camera rolls</p>
+      
+      <h2>Location</h2>
+      <p>Hyderabad Spots</p>
+
+      <h2>Chief Editor</h2>
+      <p>Our favorite memories</p>
+
+      <h2>Soundtrack</h2>
+      <p>Midnight cravings & Voice notes</p>
+      
+      <br><br><br><br>
+      <p style="color: #E50914; font-size: 2rem;">Happy Birthday KANNA 
+        I LOVE YOU!</p>
+    </div>
+  </div>
+
+  <script>
+    const introScreen = document.getElementById('intro-screen');
+    const introVideo = document.getElementById('intro-video');
+    const startBtn = document.getElementById('start-btn');
+    const profileScreen = document.getElementById('profile-screen');
+    const movieScreen = document.getElementById('movie-screen');
+    const montageScreen = document.getElementById('montage-screen');
+    const montageVideo = document.getElementById('montage-video');
+    const rollingCreditsScreen = document.getElementById('rolling-credits-screen');
+
+    // 1. Play the Intro Video
+    function playIntro() {
+      startBtn.style.display = 'none';
+      introVideo.style.display = 'block';
+      introVideo.play();
+      introVideo.onended = function() {
+        introScreen.style.display = 'none';
+        profileScreen.style.display = 'flex';
+      };
+    }
+
+    // 2. Click a profile to go to the movie page
+    function startMovie() {
+      profileScreen.style.display = 'none';
+      movieScreen.style.display = 'block';
+    }
+
+    // 3. Click "Play" to watch the birthday montage
+    function playMontage() {
+      movieScreen.style.display = 'none';
+      montageScreen.style.display = 'block';
+      montageVideo.play();
+    }
+
+    // 4. Close the montage manually
+    function closeMontage() {
+      montageVideo.pause();
+      montageScreen.style.display = 'none';
+      movieScreen.style.display = 'block';
+    }
+
+    // 5. MAGIC TRICK: When the video ends naturally, play the rolling credits!
+    montageVideo.onended = function() {
+      montageScreen.style.display = 'none';
+      rollingCreditsScreen.style.display = 'block'; // Triggers the CSS animation
+    };
+  </script>
+
+</body>
+</html>
